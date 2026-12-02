@@ -102,7 +102,7 @@ export const removeCartItem = asyncHandler(async (req, res) => {
   const result = await db
     .delete(cartItems)
     .where(and(eq(cartItems.id, req.params.id), eq(cartItems.userId, req.user.id)));
-  if (result.changes === 0) throw ApiError.notFound("Cart item not found.");
+  if (result.rowsAffected === 0) throw ApiError.notFound("Cart item not found.");
   return ok(res, await loadCart(req.user.id));
 });
 

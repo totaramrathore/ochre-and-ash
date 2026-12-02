@@ -113,7 +113,7 @@ server/src/
 ├── config/env.js        Validated environment (JWT_SECRET required; ≥32 chars in prod)
 ├── db/
 │   ├── schema.js        Drizzle tables (the data model)
-│   ├── client.js        better-sqlite3 connection (foreign_keys = ON, WAL)
+│   ├── client.js        libSQL client and Drizzle database connection
 │   ├── migrate.js       Applies SQL migrations
 │   ├── seed.js          Idempotent demo content (safe to re-run)
 │   └── migrations/      Generated SQL, checked in

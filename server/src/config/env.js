@@ -15,6 +15,7 @@ export const env = {
   NODE_ENV: process.env.NODE_ENV || "development",
   PORT: Number(process.env.PORT) || 5000,
   DATABASE_URL: required("DATABASE_URL", "file:./dev.db"),
+  DATABASE_AUTH_TOKEN: process.env.DATABASE_AUTH_TOKEN || "",
   // Production must set a real secret. In development/test a blank secret falls back to a
   // clearly-labelled dev-only key so `cp .env.example .env` just works.
   JWT_SECRET: required(

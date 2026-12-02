@@ -116,18 +116,17 @@ Details, request lifecycle and folder-by-folder breakdown:
 | Server state | TanStack React Query |
 | Backend | Node.js, Express 4 |
 | Validation | Zod |
-| Database | SQLite via Drizzle ORM (`better-sqlite3`), portable to PostgreSQL |
+| Database | Turso (libSQL) via Drizzle ORM and `@libsql/client` |
 | Auth | jsonwebtoken + bcryptjs (12 rounds) |
 | Uploads | multer |
 | Tests | Vitest, Supertest, Testing Library |
 
-**Why Drizzle + SQLite instead of Prisma + PostgreSQL?** Prisma needs to
-download a native engine from a host the build environment blocks, so the app
-couldn't run there. The schema is plain relational (foreign keys, indexes, no
-JSON blobs for structured data), so moving to PostgreSQL means swapping the
-driver (`drizzle-orm/node-postgres`, `pg`, the `drizzle-kit` dialect),
-pointing `DATABASE_URL` at Postgres and regenerating migrations, with no
-controller or route changes.
+**Why Drizzle + Turso/libSQL?** The application uses a relational,
+SQLite-compatible database through the asynchronous `@libsql/client` driver.
+Turso provides the managed production database, while local development and
+automated tests can use local SQLite-compatible database files. Production
+configuration uses `DATABASE_URL` and `DATABASE_AUTH_TOKEN`; the database
+schema and migrations remain managed by Drizzle.
 
 ## 5. Prerequisites
 
@@ -413,7 +412,7 @@ Genuine gaps, not hidden TODOs:
   seeking is fine) but with no transcoding, compression, or CDN — keep clips
   short and pre-compressed, and move to object storage + a CDN before relying
   on this for a real deployment or a large audience.
-- **SQLite, not PostgreSQL** (see §4).
+- **Turso/libSQL, not PostgreSQL** (see §4).
 - **Client-rendered SEO.** Titles, descriptions, Open Graph and JSON-LD are set
   by JavaScript. Google renders these, but crawlers and link-preview bots that
   don't execute JavaScript see only the generic tags in `index.html`.

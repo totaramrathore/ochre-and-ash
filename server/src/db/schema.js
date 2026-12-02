@@ -5,9 +5,9 @@
 // collections/offerings). See docs/ARCHITECTURE.md "Domain Transformation"
 // for the full mapping and the reasoning behind each modeling choice.
 //
-// SQLite (via better-sqlite3) remains the datasource for the same reason as
-// before: zero external services, no native-binary downloads from blocked
-// hosts. Portable to PostgreSQL by swapping the driver — see README.
+// The schema uses SQLite-compatible Drizzle definitions and is served by
+// libSQL through @libsql/client. Local development and tests use a local
+// SQLite-compatible database; production connects to Turso.
 
 import { sqliteTable, text, integer, index, uniqueIndex } from "drizzle-orm/sqlite-core";
 import { sql } from "drizzle-orm";

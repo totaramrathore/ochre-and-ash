@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { db, sqlite } from "./client.js";
+import { db, client } from "./client.js";
 import {
   users,
   categories,
@@ -537,4 +537,4 @@ main()
     console.error(err);
     process.exitCode = 1;
   })
-  .finally(() => sqlite.close());
+  .finally(() => client.close());

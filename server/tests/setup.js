@@ -6,6 +6,7 @@ const TEST_DB = path.resolve("test.db");
 
 process.env.NODE_ENV = "test";
 process.env.DATABASE_URL = `file:${TEST_DB}`;
+process.env.DATABASE_AUTH_TOKEN = "";
 process.env.JWT_SECRET = "test_secret_do_not_use_in_production_00000000";
 process.env.CLIENT_URL = "http://localhost:5173";
 
@@ -13,13 +14,13 @@ for (const ext of ["", "-wal", "-shm"]) {
   if (fs.existsSync(TEST_DB + ext)) fs.rmSync(TEST_DB + ext);
 }
 
-const { migrate } = await import("drizzle-orm/better-sqlite3/migrator");
-const { db, sqlite } = await import("../src/db/client.js");
+const { migrate } = await import("drizzle-orm/libsql/migrator");
+const { db, client } = await import("../src/db/client.js");
 const { users, artists } = await import("../src/db/schema.js");
 const { hashPassword } = await import("../src/utils/auth.js");
 const { newId } = await import("../src/utils/helpers.js");
 
-migrate(db, { migrationsFolder: "./src/db/migrations" });
+await migrate(db, { migrationsFolder: "./src/db/migrations" });
 
 export const seededIds = {};
 
@@ -55,8 +56,9 @@ beforeAll(async () => {
   });
 });
 
-afterAll(() => {
-  sqlite.close();
+afterAll(async () => {
+  await client.close();
+
   for (const ext of ["", "-wal", "-shm"]) {
     if (fs.existsSync(TEST_DB + ext)) fs.rmSync(TEST_DB + ext);
   }

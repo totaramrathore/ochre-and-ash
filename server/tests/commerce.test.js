@@ -55,10 +55,16 @@ describe("customer registration and auth", () => {
     expect(res.body.data.token).toEqual(expect.any(String));
     expect(JSON.stringify(res.body)).not.toMatch(/passwordHash|Passw0rdOK/);
 
-    const { sqlite } = await import("../src/db/client.js");
-    const row = sqlite.prepare("select password_hash from users where email=?").get("reg1@example.com");
-    expect(row.password_hash).toMatch(/^\$2[aby]\$/);
-    expect(row.password_hash).not.toContain("Passw0rdOK");
+    const { db } = await import("../src/db/client.js");
+    const { users } = await import("../src/db/schema.js");
+    const { eq } = await import("drizzle-orm");
+    const [row] = await db
+      .select({ passwordHash: users.passwordHash })
+      .from(users)
+      .where(eq(users.email, "reg1@example.com"));
+
+    expect(row.passwordHash).toMatch(/^\$2[aby]\$/);
+    expect(row.passwordHash).not.toContain("Passw0rdOK");
   });
 
   it("rejects duplicate emails, weak passwords, and ignores a requested role", async () => {
@@ -184,8 +190,13 @@ describe("checkout, inventory and orders", () => {
   it("prevents ordering an artwork that has just sold", async () => {
     const other = (await register("late@example.com")).body.data.token;
     // Cart was filled before the sale: simulate by inserting directly.
-    const { cartItems } = await import("../src/db/schema.js");
-    const [u] = (await import("../src/db/client.js")).sqlite.prepare("select id from users where email=?").all("late@example.com");
+    const { cartItems, users } = await import("../src/db/schema.js");
+    const { db } = await import("../src/db/client.js");
+    const { eq } = await import("drizzle-orm");
+    const [u] = await db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.email, "late@example.com"));
     await db.insert(cartItems).values({ id: newId(), userId: u.id, artworkId: ids.single, quantity: 1 });
     const cart = await request(app).get("/api/cart").set(auth(other));
     expect(cart.body.data.hasProblems).toBe(true);

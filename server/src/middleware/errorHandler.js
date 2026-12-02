@@ -1,6 +1,32 @@
 import { ApiError } from "../utils/apiResponse.js";
 import { env } from "../config/env.js";
 
+function hasDatabaseConstraint(error, constraint) {
+  const visited = new Set();
+  const pending = [error];
+
+  while (pending.length) {
+    const current = pending.pop();
+
+    if (!current || typeof current !== "object" || visited.has(current)) {
+      continue;
+    }
+
+    visited.add(current);
+
+    if (
+      current.code === constraint ||
+      current.extendedCode === constraint
+    ) {
+      return true;
+    }
+
+    if (current.cause) pending.push(current.cause);
+  }
+
+  return false;
+}
+
 export function notFoundHandler(req, res) {
   res.status(404).json({
     success: false,
@@ -17,7 +43,7 @@ export function errorHandler(err, req, res, next) {
     });
   }
 
-  if (err && err.code === "SQLITE_CONSTRAINT_UNIQUE") {
+  if (hasDatabaseConstraint(err, "SQLITE_CONSTRAINT_UNIQUE")) {
     return res.status(409).json({
       success: false,
       error: { code: "CONFLICT", message: "A record with this value already exists." },
@@ -28,7 +54,7 @@ export function errorHandler(err, req, res, next) {
   // doesn't exist (on create/update), or a record is still referenced by
   // others (on delete). Either way it's a client-correctable conflict, not a
   // server fault, so it must never surface as a 500.
-  if (err && err.code === "SQLITE_CONSTRAINT_FOREIGNKEY") {
+  if (hasDatabaseConstraint(err, "SQLITE_CONSTRAINT_FOREIGNKEY")) {
     return res.status(409).json({
       success: false,
       error: {
