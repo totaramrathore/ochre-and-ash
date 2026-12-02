@@ -1,0 +1,230 @@
+{
+  "fe632aaa-3117-4942-983c-ab70d0f5a6f3.jpg": {
+    "originalBytes": 3564998,
+    "originalWidth": 6000,
+    "originalHeight": 4000,
+    "generatedAt": "2026-10-15T04:41:41.569Z",
+    "variants": [
+      {
+        "nominalWidth": 480,
+        "actualWidth": 480,
+        "webpBytes": 18000,
+        "jpegBytes": 18249
+      },
+      {
+        "nominalWidth": 768,
+        "actualWidth": 768,
+        "webpBytes": 40598,
+        "jpegBytes": 42701
+      },
+      {
+        "nominalWidth": 1080,
+        "actualWidth": 1080,
+        "webpBytes": 78492,
+        "jpegBytes": 79165
+      },
+      {
+        "nominalWidth": 1600,
+        "actualWidth": 1600,
+        "webpBytes": 181208,
+        "jpegBytes": 172024
+      },
+      {
+        "nominalWidth": 1920,
+        "actualWidth": 1920,
+        "webpBytes": 260812,
+        "jpegBytes": 246148
+      }
+    ]
+  },
+  "164eb069-5a13-4f1b-a0be-9bb59f63da7e.jpg": {
+    "originalBytes": 3564998,
+    "originalWidth": 6000,
+    "originalHeight": 4000,
+    "generatedAt": "2026-10-15T04:42:57.783Z",
+    "variants": [
+      {
+        "nominalWidth": 480,
+        "actualWidth": 480,
+        "webpBytes": 18000,
+        "jpegBytes": 18249
+      },
+      {
+        "nominalWidth": 768,
+        "actualWidth": 768,
+        "webpBytes": 40598,
+        "jpegBytes": 42701
+      },
+      {
+        "nominalWidth": 1080,
+        "actualWidth": 1080,
+        "webpBytes": 78492,
+        "jpegBytes": 79165
+      },
+      {
+        "nominalWidth": 1600,
+        "actualWidth": 1600,
+        "webpBytes": 181208,
+        "jpegBytes": 172024
+      },
+      {
+        "nominalWidth": 1920,
+        "actualWidth": 1920,
+        "webpBytes": 260812,
+        "jpegBytes": 246148
+      }
+    ]
+  },
+  "94c04926-de7f-4543-9a6e-57995125dfc3.jpg": {
+    "originalBytes": 5141081,
+    "originalWidth": 6000,
+    "originalHeight": 4000,
+    "generatedAt": "2026-10-15T04:44:59.074Z",
+    "variants": [
+      {
+        "nominalWidth": 480,
+        "actualWidth": 480,
+        "webpBytes": 22636,
+        "jpegBytes": 24476
+      },
+      {
+        "nominalWidth": 768,
+        "actualWidth": 768,
+        "webpBytes": 45608,
+        "jpegBytes": 51158
+      },
+      {
+        "nominalWidth": 1080,
+        "actualWidth": 1080,
+        "webpBytes": 75240,
+        "jpegBytes": 87720
+      },
+      {
+        "nominalWidth": 1600,
+        "actualWidth": 1600,
+        "webpBytes": 152746,
+        "jpegBytes": 169829
+      },
+      {
+        "nominalWidth": 1920,
+        "actualWidth": 1920,
+        "webpBytes": 231120,
+        "jpegBytes": 234440
+      }
+    ]
+  },
+  "da8a18eb-6c46-4d3c-b013-69d5445c0075.jpg": {
+    "originalBytes": 5300104,
+    "originalWidth": 5482,
+    "originalHeight": 3647,
+    "generatedAt": "2026-10-15T04:46:03.019Z",
+    "variants": [
+      {
+        "nominalWidth": 480,
+        "actualWidth": 480,
+        "webpBytes": 19748,
+        "jpegBytes": 21807
+      },
+      {
+        "nominalWidth": 768,
+        "actualWidth": 768,
+        "webpBytes": 42888,
+        "jpegBytes": 46015
+      },
+      {
+        "nominalWidth": 1080,
+        "actualWidth": 1080,
+        "webpBytes": 83356,
+        "jpegBytes": 82822
+      },
+      {
+        "nominalWidth": 1600,
+        "actualWidth": 1600,
+        "webpBytes": 206870,
+        "jpegBytes": 180096
+      },
+      {
+        "nominalWidth": 1920,
+        "actualWidth": 1920,
+        "webpBytes": 338332,
+        "jpegBytes": 267794
+      }
+    ]
+  },
+  "8c90fbb7-707c-4cd8-96e7-9ab3b23a8e16.png": {
+    "originalBytes": 70,
+    "originalWidth": 1,
+    "originalHeight": 1,
+    "generatedAt": "2026-12-02T09:49:03.657Z",
+    "variants": [
+      {
+        "nominalWidth": 480,
+        "actualWidth": 1,
+        "webpBytes": 94,
+        "jpegBytes": 324
+      },
+      {
+        "nominalWidth": 768,
+        "actualWidth": 1,
+        "webpBytes": 94,
+        "jpegBytes": 324
+      },
+      {
+        "nominalWidth": 1080,
+        "actualWidth": 1,
+        "webpBytes": 94,
+        "jpegBytes": 324
+      },
+      {
+        "nominalWidth": 1600,
+        "actualWidth": 1,
+        "webpBytes": 94,
+        "jpegBytes": 324
+      },
+      {
+        "nominalWidth": 1920,
+        "actualWidth": 1,
+        "webpBytes": 94,
+        "jpegBytes": 324
+      }
+    ]
+  },
+  "727aaaac-f19e-4aa6-a3bc-92199aaa3820.png": {
+    "originalBytes": 70,
+    "originalWidth": 1,
+    "originalHeight": 1,
+    "generatedAt": "2026-12-02T09:49:03.711Z",
+    "variants": [
+      {
+        "nominalWidth": 480,
+        "actualWidth": 1,
+        "webpBytes": 94,
+        "jpegBytes": 324
+      },
+      {
+        "nominalWidth": 768,
+        "actualWidth": 1,
+        "webpBytes": 94,
+        "jpegBytes": 324
+      },
+      {
+        "nominalWidth": 1080,
+        "actualWidth": 1,
+        "webpBytes": 94,
+        "jpegBytes": 324
+      },
+      {
+        "nominalWidth": 1600,
+        "actualWidth": 1,
+        "webpBytes": 94,
+        "jpegBytes": 324
+      },
+      {
+        "nominalWidth": 1920,
+        "actualWidth": 1,
+        "webpBytes": 94,
+        "jpegBytes": 324
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1790522075154,
+      "tag": "0000_common_manta",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1790668245907,
+      "tag": "0001_outstanding_screwball",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796204868380,
+      "tag": "0002_commerce",
+      "breakpoints": true
+    }
+  ]
+}

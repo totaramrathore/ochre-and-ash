@@ -1,0 +1,27 @@
+# Render Blueprint: backend API + persistent disk (SQLite lives on the disk).
+# A persistent disk requires a paid instance type (starter or above).
+services:
+  - type: web
+    name: ochre-ash-api
+    runtime: docker
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: ./server
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: ochre-ash-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: file:/data/ochre_ash.db
+      - key: UPLOADS_DIR
+        value: /data/uploads
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false   # your Vercel URL, e.g. https://ochre-and-ash.vercel.app
+      - key: SITE_URL
+        sync: false   # same as CLIENT_URL
