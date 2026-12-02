@@ -16,6 +16,7 @@ import blogRoutes from "./routes/blogRoutes.js";
 import categoryRoutes from "./routes/categoryRoutes.js";
 import testimonialRoutes from "./routes/testimonialRoutes.js";
 import contactRoutes from "./routes/contactRoutes.js";
+import blobUploadRoutes from "./routes/blobUploadRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import heroMediaRoutes from "./routes/heroMediaRoutes.js";
@@ -86,7 +87,10 @@ export function createApp() {
   app.use("/api/categories", categoryRoutes);
   app.use("/api/testimonials", testimonialRoutes);
   app.use("/api/contact", contactRoutes);
-  app.use("/api/uploads", uploadRoutes);
+  app.use("/api/uploads/blob", blobUploadRoutes);
+  if (!process.env.VERCEL) {
+    app.use("/api/uploads", uploadRoutes);
+  }
   app.use("/api/cart", cartRoutes);
   app.use("/api/orders", orderRoutes);
   app.use("/api/admin/orders", adminOrderRoutes);

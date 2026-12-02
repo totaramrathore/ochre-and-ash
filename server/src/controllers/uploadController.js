@@ -8,7 +8,11 @@ import { generateDerivatives, isOptimizableFile } from "../services/imageOptimiz
 import { env } from "../config/env.js";
 
 const UPLOAD_DIR = env.UPLOADS_DIR;
-if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+// Vercel serverless functions have a read-only filesystem.
+// Production uploads use Vercel Blob instead of this disk storage.
+if (!process.env.VERCEL && !fs.existsSync(UPLOAD_DIR)) {
+  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+}
 
 const ALLOWED_MIME_TO_EXT = {
   "image/jpeg": ".jpg",

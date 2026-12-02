@@ -1,4 +1,7 @@
 import UploadFieldBase from "./UploadFieldBase.jsx";
+import BlobUploadFieldBase from "./BlobUploadFieldBase.jsx";
+
+const UploadField = import.meta.env.PROD ? BlobUploadFieldBase : UploadFieldBase;
 
 const MAX_BYTES = 40 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "video/mp4", "video/webm"];
@@ -9,11 +12,12 @@ const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp", "video/mp4", "vi
 // for why this isn't the default for every image field).
 export default function MediaUploadField({ value, onChange, mediaType }) {
   return (
-    <UploadFieldBase
+    <UploadField
       value={value}
       onChange={onChange}
       placeholder="https://… (image or video URL)"
       endpoint="/uploads/media"
+      blobEndpoint="/api/uploads/blob/media"
       accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
       allowedTypes={ALLOWED_TYPES}
       maxBytes={MAX_BYTES}

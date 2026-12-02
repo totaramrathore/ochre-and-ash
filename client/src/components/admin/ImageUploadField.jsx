@@ -1,4 +1,7 @@
 import UploadFieldBase from "./UploadFieldBase.jsx";
+import BlobUploadFieldBase from "./BlobUploadFieldBase.jsx";
+
+const UploadField = import.meta.env.PROD ? BlobUploadFieldBase : UploadFieldBase;
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -10,11 +13,12 @@ const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 // stored anywhere; the field's value is always just a URL either way.
 export default function ImageUploadField({ value, onChange, placeholder }) {
   return (
-    <UploadFieldBase
+    <UploadField
       value={value}
       onChange={onChange}
       placeholder={placeholder}
       endpoint="/uploads"
+      blobEndpoint="/api/uploads/blob/image"
       accept="image/jpeg,image/png,image/webp"
       allowedTypes={ALLOWED_TYPES}
       maxBytes={MAX_BYTES}
