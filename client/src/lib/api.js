@@ -1,7 +1,7 @@
 // Same-origin "/api" by default (Vite proxy in dev; a Vercel rewrite in
 // production). Set VITE_API_URL at build time to call a separately hosted API
 // directly instead, e.g. https://ochre-ash-api.example.com
-const API_ORIGIN = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+export const API_ORIGIN = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 const BASE_URL = `${API_ORIGIN}/api`;
 
 export class ApiRequestError extends Error {

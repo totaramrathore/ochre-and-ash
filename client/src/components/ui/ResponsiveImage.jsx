@@ -1,3 +1,5 @@
+import { API_ORIGIN } from "../../lib/api.js";
+
 // Fixed-width tiers the server's image pipeline always generates for every
 // optimizable upload (see server/src/services/imageOptimizer.js). Kept in
 // sync with RESPONSIVE_WIDTHS there — both sides need the same list, one in
@@ -14,7 +16,7 @@ function buildSources(src) {
   const match = src.match(OWN_UPLOAD_PATTERN);
   if (!match) return null;
   const [, base] = match;
-  const dir = `/uploads/optimized/${base}`;
+  const dir = `${API_ORIGIN}/uploads/optimized/${base}`;
   return {
     webpSrcSet: RESPONSIVE_WIDTHS.map((w) => `${dir}/${w}.webp ${w}w`).join(", "),
     jpegSrcSet: RESPONSIVE_WIDTHS.map((w) => `${dir}/${w}.jpg ${w}w`).join(", "),
@@ -47,9 +49,12 @@ export default function ResponsiveImage({
 }) {
   if (!src) return null;
   const sources = buildSources(src);
+  const resolvedSrc = src.startsWith("/uploads/")
+    ? `${API_ORIGIN}${src}`
+    : src;
 
   const imgProps = {
-    src,
+    src: resolvedSrc,
     alt,
     className,
     loading: priority ? "eager" : "lazy",
