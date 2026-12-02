@@ -43,7 +43,23 @@ function placeholder(seed, w = 1200, h = 900, tone = "warm") {
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 }
 
+function requireSeedPassword(name) {
+  const password = process.env[name];
+  if (!password || password.length < 12) {
+    throw new Error(`${name} must be set to a password of at least 12 characters.`);
+  }
+  return password;
+}
+
 async function main() {
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Refusing to run the destructive seed script in production.");
+  }
+
+  const adminPassword = requireSeedPassword("SEED_ADMIN_PASSWORD");
+  const editorPassword = requireSeedPassword("SEED_EDITOR_PASSWORD");
+  const customerPassword = requireSeedPassword("SEED_CUSTOMER_PASSWORD");
+
   console.log("Seeding database...");
 
   // Idempotent by design: safe to run `npm run seed` multiple times against
@@ -72,21 +88,21 @@ async function main() {
       id: adminId,
       name: "Renata Abioye",
       email: "admin@ochreandash.gallery",
-      passwordHash: await hashPassword("[REDACTED]"),
+      passwordHash: await hashPassword(adminPassword),
       role: "ADMIN",
     },
     {
       id: editorId,
       name: "Marcus Deane",
       email: "editor@ochreandash.gallery",
-      passwordHash: await hashPassword("[REDACTED]"),
+      passwordHash: await hashPassword(editorPassword),
       role: "EDITOR",
     },
     {
       id: newId(),
       name: "Demo Customer",
       email: "customer@ochreandash.gallery",
-      passwordHash: await hashPassword("[REDACTED]"),
+      passwordHash: await hashPassword(customerPassword),
       role: "CUSTOMER",
     },
   ]);
@@ -514,9 +530,6 @@ async function main() {
   ]);
 
   console.log("Seed complete.");
-  console.log("Admin login: admin@ochreandash.gallery / [REDACTED]");
-  console.log("Editor login: editor@ochreandash.gallery / [REDACTED]");
-  console.log("Customer login: customer@ochreandash.gallery / [REDACTED]");
 }
 
 main()
